@@ -6,10 +6,29 @@
     <title>To Do List</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Jersey+10&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.2.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Google Sans Flex"', 'sans-serif'],
+                    },
+                    colors: {
+                        retroTab: '#083359',
+                        retroBorder: '#9f9f9f',
+                        retroSurface: '#d8d8d8',
+                        retroBtn: '#c8c8c8',
+                    },
+                },
+            },
+        };
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="min-h-screen font-sans font-normal overflow-hidden relative select-none">
     <video class="bg-video" autoplay loop muted playsinline>
         <source src="./images/Background ToDoList.mp4" type="video/mp4">
     </video>
@@ -19,99 +38,154 @@
     <div id="star-confetti-layer" class="star-confetti-layer" aria-hidden="true"></div>
 
     <!-- Halaman 1: Default Page (Make & View) -->
-    <section id="start-page" class="page active">
-        <div class="hero-box">
-            <h1 class="hero-title">To Do<br>List</h1>
-            <div class="menu-buttons">
-                <button type="button" id="make-btn" class="retro-btn menu-btn">Make</button>
-                <button type="button" id="view-btn" class="retro-btn menu-btn">View</button>
+    <section id="start-page" class="page active min-h-screen w-full flex justify-center items-center p-5 relative z-[2]">
+        <div class="flex flex-col items-center gap-[26px]">
+            <h1 class="hero-title font-sans font-extrabold text-center text-white">To Do<br>List</h1>
+            <div class="flex flex-col gap-4 items-center">
+                <button
+                    type="button"
+                    id="make-btn"
+                    class="retro-btn w-60 py-2.5 px-5 text-2xl font-bold tracking-[0.02em] bg-retroBtn text-[#111111] border-[3px] border-[#111111] cursor-pointer"
+                >
+                    Make
+                </button>
+                <button
+                    type="button"
+                    id="view-btn"
+                    class="retro-btn w-60 py-2.5 px-5 text-2xl font-bold tracking-[0.02em] bg-retroBtn text-[#111111] border-[3px] border-[#111111] cursor-pointer"
+                >
+                    View
+                </button>
             </div>
         </div>
     </section>
 
     <!-- Halaman 2: Retro Window (Mode Make & Mode View) -->
-    <main id="app-page" class="page">
-        <div class="window-frame">
-            <div class="title-bar">
-                <span id="window-title" class="window-title">To Do List</span>
-                <div class="window-controls">
-                    <button type="button" id="close-btn" class="win-btn" aria-label="Kembali ke menu">×</button>
+    <main id="app-page" class="page min-h-screen w-full flex justify-center items-center p-5 relative z-[2]">
+        <div class="window-frame relative z-[5] w-[min(560px,94vw)] bg-retroSurface border-2 border-[#2b2b2b] p-1">
+            <div class="bg-retroTab text-white flex justify-between items-center py-1.5 px-2.5 text-[21.6px] tracking-[0.3px]">
+                <span id="window-title" class="font-sans font-bold">To Do List</span>
+                <div class="flex gap-1">
+                    <button
+                        type="button"
+                        id="close-btn"
+                        class="win-btn w-6 h-6 font-sans bg-retroBtn text-[#111111] border-[1.5px] border-[#222222] font-bold cursor-pointer leading-none"
+                        aria-label="Kembali ke menu"
+                    >
+                        ×
+                    </button>
                 </div>
             </div>
 
-            <div class="window-body">
+            <div class="bg-white border-2 border-[#333333] mt-1 pt-5 px-[26px] pb-[26px]">
                 <!-- Mode MAKE -->
                 <div id="make-view" class="mode-panel">
-                    <div class="list-name-wrap">
-                        <label for="list-name-input" class="list-name-label">Nama List:</label>
+                    <div class="flex items-center gap-2.5 max-w-[420px] mx-auto mb-3">
+                        <label for="list-name-input" class="text-[15.7px] font-bold text-[#111111] whitespace-nowrap">
+                            Nama List:
+                        </label>
                         <input
                             type="text"
                             id="list-name-input"
                             placeholder="Contoh: Jadwal Kuliah..."
                             autocomplete="off"
+                            class="flex-1 border-2 border-retroBorder focus:border-retroBorder bg-[#f8f8f8] focus:bg-white py-[5px] px-2.5 font-sans text-[15.7px] text-[#111111] outline-none transition-colors duration-150"
                         >
                     </div>
 
                     <!-- Loading / Progress Bar Retro -->
-                    <div class="progress-wrap">
-                        <div class="progress-meta">
-                            <span class="progress-label">Progress</span>
-                            <span id="progress-text" class="progress-text">0/0 (0%)</span>
+                    <div class="max-w-[420px] mx-auto mb-3.5">
+                        <div class="flex justify-between items-center text-[13.6px] font-bold text-[#222222] mb-1">
+                            <span>Progress</span>
+                            <span id="progress-text">0/0 (0%)</span>
                         </div>
-                        <div class="retro-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                            <div id="retro-progress-fill" class="retro-progress-fill"></div>
+                        <div
+                            class="retro-progress-track w-full h-4 bg-[#e6e6e6] border-2 border-[#222222] overflow-hidden shadow-[inset_1.5px_1.5px_0_#8a8a8a]"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                        >
+                            <div id="retro-progress-fill" class="retro-progress-fill h-full w-0"></div>
                         </div>
                     </div>
 
-                    <div class="toolbar">
+                    <div class="toolbar flex items-center gap-2.5 border-[2.5px] border-[#111111] rounded-full py-[7px] px-[15px] bg-white mx-auto mb-2 max-w-[420px] transition-[box-shadow,border-color] duration-150">
                         <input
                             type="text"
                             id="task-input"
                             placeholder="Tulis task baru..."
                             autocomplete="off"
+                            class="flex-1 border-none outline-none font-sans text-[16.8px] text-[#111111] bg-transparent"
                         >
-                        <button type="button" id="add-task-btn" class="icon-btn" title="Tambah task" aria-label="Tambah task">
+                        <button
+                            type="button"
+                            id="add-task-btn"
+                            class="bg-transparent border-none text-[#111111] text-[19.2px] cursor-pointer p-1 inline-flex items-center justify-center hover:scale-110 hover:opacity-80 transition-all duration-150"
+                            title="Tambah task"
+                            aria-label="Tambah task"
+                        >
                             <i class="fa-solid fa-plus"></i>
                         </button>
-                        <button type="button" id="search-toggle-btn" class="icon-btn" title="Cari task" aria-label="Cari task">
+                        <button
+                            type="button"
+                            id="search-toggle-btn"
+                            class="bg-transparent border-none text-[#111111] text-[19.2px] cursor-pointer p-1 inline-flex items-center justify-center hover:scale-110 hover:opacity-80 transition-all duration-150"
+                            title="Cari task"
+                            aria-label="Cari task"
+                        >
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                     </div>
 
                     <!-- Input Deskripsi Task (Opsional) -->
-                    <div class="task-desc-wrap">
+                    <div class="max-w-[420px] mx-auto mb-3.5">
                         <input
                             type="text"
                             id="task-desc-input"
                             placeholder="Deskripsi task (opsional)..."
                             autocomplete="off"
+                            class="w-full border-[1.8px] border-[#b5b5b5] focus:border-retroTab rounded-[10px] py-1.5 px-3.5 font-sans text-[14.7px] text-[#222222] bg-[#fafafa] focus:bg-white outline-none transition-colors duration-150"
                         >
                     </div>
 
-                    <div id="search-bar-wrap" class="search-bar-wrap hidden">
+                    <div id="search-bar-wrap" class="hidden max-w-[420px] mx-auto mb-3.5 border-2 border-[#666666] rounded-full py-1.5 px-4 bg-[#fafafa]">
                         <input
                             type="text"
                             id="task-search-input"
                             placeholder="Cari task di list ini..."
                             autocomplete="off"
+                            class="w-full border-none outline-none font-sans text-[16.8px] text-[#111111] bg-transparent"
                         >
                     </div>
 
-                    <ul id="task-list" class="task-list"></ul>
+                    <ul id="task-list" class="task-list list-none max-w-[420px] mt-3 mx-auto mb-[22px] flex flex-col gap-3 max-h-[220px] overflow-y-auto pr-1"></ul>
 
-                    <div class="footer-actions">
-                        <button type="button" id="save-list-btn" class="retro-btn save-btn">Save list</button>
-                        <span id="make-status" class="status-msg" aria-live="polite"></span>
+                    <div class="flex flex-col items-center gap-2">
+                        <button
+                            type="button"
+                            id="save-list-btn"
+                            class="retro-btn w-60 py-2.5 px-[18px] text-[21.6px] font-bold tracking-[0.02em] bg-retroBtn text-[#111111] border-[3px] border-[#111111] cursor-pointer"
+                        >
+                            Save list
+                        </button>
+                        <span id="make-status" class="text-[14.4px] text-[#444444] min-h-[19px]" aria-live="polite"></span>
                     </div>
                 </div>
 
                 <!-- Mode VIEW -->
                 <div id="view-panel" class="mode-panel hidden">
-                    <div id="saved-lists-container" class="saved-lists-container"></div>
+                    <div id="saved-lists-container" class="saved-lists-container max-h-[280px] overflow-y-auto mb-5 flex flex-col gap-3.5 pr-1"></div>
 
-                    <div class="footer-actions">
-                        <button type="button" id="back-to-menu-btn" class="retro-btn save-btn">Back</button>
-                        <span id="view-status" class="status-msg" aria-live="polite"></span>
+                    <div class="flex flex-col items-center gap-2">
+                        <button
+                            type="button"
+                            id="back-to-menu-btn"
+                            class="retro-btn w-60 py-2.5 px-[18px] text-[21.6px] font-bold tracking-[0.02em] bg-retroBtn text-[#111111] border-[3px] border-[#111111] cursor-pointer"
+                        >
+                            Back
+                        </button>
+                        <span id="view-status" class="text-[14.4px] text-[#444444] min-h-[19px]" aria-live="polite"></span>
                     </div>
                 </div>
             </div>

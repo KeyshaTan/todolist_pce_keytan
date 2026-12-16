@@ -1,17 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Jersey+10&family=Silkscreen:wght@400;700&display=swap');
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    font-family: "Google Sans Flex", sans-serif;
-    font-weight: 450;
-    overflow: hidden;
-    position: relative;
 }
 
 .bg-video {
@@ -60,13 +50,6 @@ body {
 
 .page {
     display: none;
-    min-height: 100vh;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    position: relative;
-    z-index: 2;
 }
 
 .page.active {
@@ -85,22 +68,11 @@ body {
     }
 }
 
-/* Default Page */
-.hero-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 26px;
-}
-
+/* Judul Hero dengan outline shadow & animasi float */
 .hero-title {
-    font-family: "Google Sans Flex", sans-serif;
     font-size: clamp(3.3rem, 8vw, 5.4rem);
-    font-weight: 800;
     letter-spacing: -0.015em;
     line-height: 1.02;
-    color: #ffffff;
-    text-align: center;
     text-shadow:
         -2.5px -2.5px 0 #111111,
          2.5px -2.5px 0 #111111,
@@ -120,26 +92,12 @@ body {
     }
 }
 
-.menu-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
-}
-
-/* Tombol Retro */
+/* Tombol Retro Bevel */
 .retro-btn {
-    font-family: "Google Sans Flex", sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    background: #c8c8c8;
-    color: #111111;
-    border: 3px solid #111111;
     box-shadow:
         inset 2px 2px 0 #ffffff,
         inset -2px -2px 0 #7a7a7a,
         0 4px 0 rgba(0, 0, 0, 0.35);
-    cursor: pointer;
     transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -158,58 +116,15 @@ body {
     transform: translateY(2px);
 }
 
-.menu-btn {
-    width: 240px;
-    padding: 10px 20px;
-    font-size: 1.5rem;
-}
-
-/* Window Frame */
 .window-frame {
-    position: relative;
-    z-index: 5;
-    width: min(560px, 94vw);
-    background: #d8d8d8;
-    border: 2px solid #2b2b2b;
     box-shadow:
         inset 1.5px 1.5px 0 #ffffff,
         inset -1.5px -1.5px 0 #808080,
         0 16px 38px rgba(0, 0, 0, 0.55);
-    padding: 4px;
-}
-
-.title-bar {
-    background: #083359;
-    color: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 10px;
-    font-size: 1.35rem;
-    letter-spacing: 0.3px;
-}
-
-.window-title {
-    font-family: "Google Sans Flex", sans-serif;
-    font-weight: 700;
-}
-
-.window-controls {
-    display: flex;
-    gap: 4px;
 }
 
 .win-btn {
-    width: 24px;
-    height: 24px;
-    font-family: "Google Sans Flex", sans-serif;
-    background: #c8c8c8;
-    color: #111111;
-    border: 1.5px solid #222222;
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #777;
-    font-weight: bold;
-    cursor: pointer;
-    line-height: 1;
     transition: transform 0.08s ease, background-color 0.12s ease;
 }
 
@@ -221,74 +136,8 @@ body {
     transform: translateY(1px);
 }
 
-.window-body {
-    background: #ffffff;
-    border: 2px solid #333333;
-    margin-top: 4px;
-    padding: 20px 26px 26px;
-}
-
-/* Nama List Input */
-.list-name-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 420px;
-    margin: 0 auto 12px;
-}
-
-.list-name-label {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: #111111;
-    white-space: nowrap;
-}
-
-#list-name-input {
-    flex: 1;
-    border: 2px solid #9f9f9f;
-    background: #f8f8f8;
-    padding: 5px 10px;
-    font-family: "Google Sans Flex", sans-serif;
-    font-size: 0.98rem;
-    color: #111111;
-    outline: none;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-#list-name-input:focus {
-    background: #ffffff;
-    border-color: #9f9f9f;
-}
-
-/* Loading / Progress Bar */
-.progress-wrap {
-    max-width: 420px;
-    margin: 0 auto 14px;
-}
-
-.progress-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #222222;
-    margin-bottom: 4px;
-}
-
-.retro-progress-track {
-    width: 100%;
-    height: 16px;
-    background: #e6e6e6;
-    border: 2px solid #222222;
-    box-shadow: inset 1.5px 1.5px 0 #8a8a8a;
-    overflow: hidden;
-}
-
+/* Progress Bar */
 .retro-progress-fill {
-    height: 100%;
-    width: 0%;
     background: linear-gradient(90deg, #083359 0%, #1b5c96 100%);
     transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
 }
@@ -298,85 +147,9 @@ body {
     box-shadow: 0 0 10px rgba(29, 107, 176, 0.65);
 }
 
-/* Toolbar */
-.toolbar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 2.5px solid #111111;
-    border-radius: 999px;
-    padding: 7px 15px;
-    background: #ffffff;
-    margin: 0 auto 8px;
-    max-width: 420px;
-    transition: box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
 .toolbar:focus-within {
     border-color: #083359;
     box-shadow: 0 0 0 3px rgba(8, 51, 89, 0.16);
-}
-
-#task-input,
-#task-search-input {
-    flex: 1;
-    border: none;
-    outline: none;
-    font-family: "Google Sans Flex", sans-serif;
-    font-size: 1.05rem;
-    color: #111111;
-    background: transparent;
-}
-
-/* Deskripsi Task Input */
-.task-desc-wrap {
-    max-width: 420px;
-    margin: 0 auto 14px;
-}
-
-#task-desc-input {
-    width: 100%;
-    border: 1.8px solid #b5b5b5;
-    border-radius: 10px;
-    padding: 6px 14px;
-    font-family: "Google Sans Flex", sans-serif;
-    font-size: 0.92rem;
-    color: #222222;
-    background: #fafafa;
-    outline: none;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-#task-desc-input:focus {
-    background: #ffffff;
-    border-color: #083359;
-}
-
-.search-bar-wrap {
-    max-width: 420px;
-    margin: 0 auto 14px;
-    border: 2px solid #666666;
-    border-radius: 999px;
-    padding: 6px 16px;
-    background: #fafafa;
-}
-
-.icon-btn {
-    background: transparent;
-    border: none;
-    color: #111111;
-    font-size: 1.2rem;
-    cursor: pointer;
-    padding: 4px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.12s ease, color 0.12s ease, opacity 0.12s ease;
-}
-
-.icon-btn:hover {
-    transform: scale(1.1);
-    opacity: 0.8;
 }
 
 /* Custom Scrollbar Retro */
@@ -397,28 +170,22 @@ body {
     border: 1.5px solid #222222;
 }
 
-/* Task List */
-.task-list {
-    list-style: none;
-    max-width: 420px;
-    margin: 12px auto 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-height: 220px;
-    overflow-y: auto;
-    padding-right: 4px;
+/* Task Item & Animasi — 1 Baris Horizontal */
+.task-checkbox {
+    display: none !important;
 }
 
 .task-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 1.3rem;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    font-size: 20.8px;
     font-weight: 650;
-    padding: 4px 6px;
+    padding: 6px 10px;
     border-radius: 6px;
+    background-color: #f6f6f6;
     transition: background-color 0.15s ease, transform 0.15s ease;
     animation: taskPopIn 0.18s ease-out;
 }
@@ -435,33 +202,31 @@ body {
 }
 
 .task-item:hover {
-    background-color: #f4f6ff;
+    background-color: #eef2ff;
 }
 
 .task-main {
-    display: flex;
-    align-items: center;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
     gap: 12px;
     flex: 1;
     min-width: 0;
 }
 
 .task-label {
-    display: flex;
-    align-items: center;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     cursor: pointer;
     user-select: none;
     flex-shrink: 0;
+    margin: 0;
 }
 
-.task-checkbox {
-    display: none;
-}
-
-/* Star Checklist (Abu saat belum selesai, Kuning saat tercentang) */
 .star-check {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -470,18 +235,15 @@ body {
 }
 
 .star-check-img {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
     display: block;
-    mix-blend-mode: normal;
-    border-radius: 50%;
-    filter: contrast(1.08);
+    flex-shrink: 0;
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .task-item.completed .star-check-img {
-    mix-blend-mode: normal;
     filter: drop-shadow(0 0 5px rgba(255, 215, 64, 0.75));
 }
 
@@ -489,7 +251,6 @@ body {
     transform: scale(1.12);
 }
 
-/* Animasi pantulan bintang saat task di-check */
 .task-item.just-checked .star-check {
     animation: starCheckBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -511,15 +272,17 @@ body {
     flex-direction: column;
     gap: 2px;
     min-width: 0;
+    flex: 1;
 }
 
 .task-text {
+    color: #111111;
     word-break: break-word;
     transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .task-desc {
-    font-size: 0.92rem;
+    font-size: 14.7px;
     font-weight: 450;
     color: #555555;
     word-break: break-word;
@@ -531,7 +294,6 @@ body {
     transform: translateX(3px);
 }
 
-/* Status Completed -> Abu-abu */
 .task-item.completed .task-text,
 .task-item.completed .task-desc {
     color: #b5b5b5;
@@ -550,7 +312,7 @@ body {
     border: 2px solid #083359;
     padding: 4px 8px;
     font-family: "Google Sans Flex", sans-serif;
-    font-size: 1.05rem;
+    font-size: 16.8px;
     font-weight: 650;
     color: #111111;
     background: #fffef0;
@@ -562,7 +324,7 @@ body {
     border: 1.5px solid #666666;
     padding: 4px 8px;
     font-family: "Google Sans Flex", sans-serif;
-    font-size: 0.9rem;
+    font-size: 14.4px;
     font-weight: 450;
     color: #222222;
     background: #ffffff;
@@ -574,9 +336,10 @@ body {
 }
 
 .task-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px;
     flex-shrink: 0;
 }
 
@@ -586,7 +349,7 @@ body {
     border: none;
     color: #888888;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 15.2px;
     padding: 4px;
     opacity: 0.75;
     transition: color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
@@ -605,16 +368,6 @@ body {
 }
 
 /* Saved Lists (Mode View) */
-.saved-lists-container {
-    max-height: 280px;
-    overflow-y: auto;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding-right: 4px;
-}
-
 .saved-list-card {
     border: 2px solid #222222;
     background: #f9f9f9;
@@ -638,7 +391,7 @@ body {
 
 .saved-list-title {
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 17.6px;
     color: #111111;
 }
 
@@ -649,7 +402,7 @@ body {
 
 .small-btn {
     padding: 4px 10px;
-    font-size: 0.85rem;
+    font-size: 13.6px;
 }
 
 .saved-preview-items {
@@ -661,7 +414,7 @@ body {
 }
 
 .saved-preview-item {
-    font-size: 1rem;
+    font-size: 16px;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -693,17 +446,14 @@ body {
     height: 20px;
     object-fit: contain;
     display: block;
-    mix-blend-mode: normal;
-    border-radius: 50%;
 }
 
 .saved-preview-item.completed .saved-star-img {
-    mix-blend-mode: normal;
     filter: drop-shadow(0 0 4px rgba(255, 215, 64, 0.7));
 }
 
 .saved-desc-text {
-    font-size: 0.86rem;
+    font-size: 13.8px;
     color: #555555;
     padding-left: 28px;
     word-break: break-word;
@@ -717,26 +467,6 @@ body {
 .empty-hint {
     text-align: center;
     color: #666666;
-    font-size: 1rem;
+    font-size: 16px;
     padding: 20px 8px;
-}
-
-/* Footer Actions */
-.footer-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.save-btn {
-    width: 240px;
-    padding: 10px 18px;
-    font-size: 1.35rem;
-}
-
-.status-msg {
-    font-size: 0.9rem;
-    color: #444444;
-    min-height: 1.2em;
 }

@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const viewStatus = document.getElementById("view-status");
 
     const SAVED_LISTS_KEY = "retro_saved_todo_lists_v1";
-    const STAR_GRAY_SRC = "./images/Star abu.png";
+    const STAR_GRAY_SRC = "./images/Star Abu.png";
     const STAR_YELLOW_SRC = "./images/Star Kuning.png";
 
     let currentTasks = [];
@@ -44,6 +44,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createId() {
         return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    }
+
+    function createIconElement(faClasses) {
+        const icon = document.createElement("i");
+        icon.className = faClasses;
+        icon.setAttribute("aria-hidden", "true");
+        return icon;
     }
 
     function createStarCheckImage(completed, className = "star-check-img") {
@@ -170,74 +177,79 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function setSavedLists(lists) {
-        localStorage.setItem(SAVED_LISTS_KEY, JSON.stringify(lists));
+        try {
+            localStorage.setItem(SAVED_LISTS_KEY, JSON.stringify(lists));
+        } catch (err) {
+            if (makeStatus) makeStatus.textContent = "Gagal menyimpan ke penyimpanan browser.";
+        }
     }
 
     function goToStartPage() {
-        appPage.classList.remove("active");
-        startPage.classList.add("active");
+        if (appPage) appPage.classList.remove("active");
+        if (startPage) startPage.classList.add("active");
         editingTaskId = null;
         lastAnimatedTaskId = null;
-        makeStatus.textContent = "";
-        viewStatus.textContent = "";
+        if (makeStatus) makeStatus.textContent = "";
+        if (viewStatus) viewStatus.textContent = "";
     }
 
     function openMakeMode(existingList = null) {
-        startPage.classList.remove("active");
-        appPage.classList.add("active");
+        if (startPage) startPage.classList.remove("active");
+        if (appPage) appPage.classList.add("active");
 
-        makeView.classList.remove("hidden");
-        viewPanel.classList.add("hidden");
-        windowTitle.textContent = "To Do List - Make";
+        if (makeView) makeView.classList.remove("hidden");
+        if (viewPanel) viewPanel.classList.add("hidden");
+        if (windowTitle) windowTitle.textContent = "To Do List - Make";
         editingTaskId = null;
         lastAnimatedTaskId = null;
 
         if (existingList) {
             activeSavedListId = existingList.id;
-            listNameInput.value = existingList.name;
+            if (listNameInput) listNameInput.value = existingList.name;
             currentTasks = existingList.tasks.map((t) => ({
                 ...t,
                 description: t.description || ""
             }));
-            makeStatus.textContent = `Mengedit "${existingList.name}"`;
+            if (makeStatus) makeStatus.textContent = `Mengedit "${existingList.name}"`;
         } else {
             activeSavedListId = null;
-            listNameInput.value = "";
+            if (listNameInput) listNameInput.value = "";
             currentTasks = [];
-            makeStatus.textContent = "";
+            if (makeStatus) makeStatus.textContent = "";
         }
 
         const total = currentTasks.length;
         const done = currentTasks.filter((t) => t.completed).length;
         wasFullCompleted = total > 0 && done === total;
 
-        taskInput.value = "";
+        if (taskInput) taskInput.value = "";
         if (taskDescInput) taskDescInput.value = "";
-        searchInput.value = "";
+        if (searchInput) searchInput.value = "";
         renderCurrentTasks();
-        listNameInput.focus();
+        if (listNameInput) listNameInput.focus();
     }
 
     function openViewMode() {
-        startPage.classList.remove("active");
-        appPage.classList.add("active");
+        if (startPage) startPage.classList.remove("active");
+        if (appPage) appPage.classList.add("active");
 
-        makeView.classList.add("hidden");
-        viewPanel.classList.remove("hidden");
-        windowTitle.textContent = "To Do List - View";
+        if (makeView) makeView.classList.add("hidden");
+        if (viewPanel) viewPanel.classList.remove("hidden");
+        if (windowTitle) windowTitle.textContent = "To Do List - View";
         editingTaskId = null;
-        viewStatus.textContent = "";
+        if (viewStatus) viewStatus.textContent = "";
 
         renderSavedLists();
     }
 
     function addTask() {
+        if (!taskInput) return;
         const title = taskInput.value.trim();
         const description = taskDescInput ? taskDescInput.value.trim() : "";
 
         if (!title) {
             taskInput.focus();
-            makeStatus.textContent = "Tulis task dulu lalu tekan + atau Enter.";
+            if (makeStatus) makeStatus.textContent = "Tulis task dulu lalu tekan + atau Enter.";
             return;
         }
 
@@ -251,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
         taskInput.value = "";
         if (taskDescInput) taskDescInput.value = "";
         renderCurrentTasks();
-        makeStatus.textContent = "Task ditambahkan.";
+        if (makeStatus) makeStatus.textContent = "Task ditambahkan.";
     }
 
     function toggleCurrentTask(id) {
@@ -268,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function startEditTask(id) {
         editingTaskId = id;
         renderCurrentTasks();
-        const activeInput = taskListEl.querySelector(".task-edit-input");
+        const activeInput = taskListEl ? taskListEl.querySelector(".task-edit-input") : null;
         if (activeInput) {
             activeInput.focus();
             activeInput.select();
@@ -284,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? { ...task, title: cleaned, description: cleanedDesc }
                     : task
             );
-            makeStatus.textContent = "Task diperbarui.";
+            if (makeStatus) makeStatus.textContent = "Task diperbarui.";
         }
         editingTaskId = null;
         renderCurrentTasks();
@@ -300,8 +312,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderCurrentTasks() {
         updateProgressBar();
+        if (!taskListEl) return;
 
-        const query = searchInput.value.trim().toLowerCase();
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
         const filtered = currentTasks.filter((task) => {
             const matchTitle = task.title.toLowerCase().includes(query);
             const matchDesc = (task.description || "").toLowerCase().includes(query);
@@ -365,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 saveIconBtn.className = "edit-btn";
                 saveIconBtn.title = "Simpan perubahan task";
                 saveIconBtn.setAttribute("aria-label", "Simpan perubahan task");
-                saveIconBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                saveIconBtn.appendChild(createIconElement("fa-solid fa-check"));
                 saveIconBtn.addEventListener("click", finishEdit);
 
                 li.append(editFields, saveIconBtn);
@@ -422,7 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
             editBtn.className = "edit-btn";
             editBtn.title = "Edit task";
             editBtn.setAttribute("aria-label", `Edit ${task.title}`);
-            editBtn.innerHTML = '<i class="fa-solid fa-pen"></i>';
+            editBtn.appendChild(createIconElement("fa-solid fa-pen"));
             editBtn.addEventListener("click", () => startEditTask(task.id));
 
             const delBtn = document.createElement("button");
@@ -430,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
             delBtn.className = "delete-btn";
             delBtn.title = "Hapus task";
             delBtn.setAttribute("aria-label", `Hapus ${task.title}`);
-            delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+            delBtn.appendChild(createIconElement("fa-solid fa-trash"));
             delBtn.addEventListener("click", () => deleteCurrentTask(task.id));
 
             actions.append(editBtn, delBtn);
@@ -443,14 +456,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function saveCurrentList() {
         if (currentTasks.length === 0) {
-            makeStatus.textContent = "Tambahkan minimal 1 task sebelum menyimpan list.";
+            if (makeStatus) makeStatus.textContent = "Tambahkan minimal 1 task sebelum menyimpan list.";
             return;
         }
 
         const lists = getSavedLists();
-        const customName = listNameInput.value.trim();
+        const customName = listNameInput ? listNameInput.value.trim() : "";
         const finalName = customName || `List #${lists.length + 1}`;
-        listNameInput.value = finalName;
+        if (listNameInput) listNameInput.value = finalName;
 
         if (activeSavedListId) {
             const updated = lists.map((item) =>
@@ -464,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     : item
             );
             setSavedLists(updated);
-            makeStatus.textContent = `Perubahan "${finalName}" tersimpan!`;
+            if (makeStatus) makeStatus.textContent = `Perubahan "${finalName}" tersimpan!`;
             return;
         }
 
@@ -478,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
         lists.unshift(newList);
         activeSavedListId = newList.id;
         setSavedLists(lists);
-        makeStatus.textContent = `List "${finalName}" tersimpan!`;
+        if (makeStatus) makeStatus.textContent = `List "${finalName}" tersimpan!`;
     }
 
     function toggleSavedTaskCompletion(listId, taskId) {
@@ -494,7 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         setSavedLists(lists);
         renderSavedLists();
-        viewStatus.textContent = "Status task diperbarui.";
+        if (viewStatus) viewStatus.textContent = "Status task diperbarui.";
     }
 
     function deleteSavedList(listId) {
@@ -504,10 +517,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const remaining = getSavedLists().filter((list) => list.id !== listId);
         setSavedLists(remaining);
         renderSavedLists();
-        viewStatus.textContent = "List dihapus.";
+        if (viewStatus) viewStatus.textContent = "List dihapus.";
     }
 
     function renderSavedLists() {
+        if (!savedListsContainer) return;
         const lists = getSavedLists();
         savedListsContainer.innerHTML = "";
 
@@ -588,12 +602,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    makeBtn.addEventListener("click", () => openMakeMode(null));
-    viewBtn.addEventListener("click", openViewMode);
-    backToMenuBtn.addEventListener("click", goToStartPage);
-    closeBtn.addEventListener("click", goToStartPage);
+    if (makeBtn) makeBtn.addEventListener("click", () => openMakeMode(null));
+    if (viewBtn) viewBtn.addEventListener("click", openViewMode);
+    if (backToMenuBtn) backToMenuBtn.addEventListener("click", goToStartPage);
+    if (closeBtn) closeBtn.addEventListener("click", goToStartPage);
 
-    addTaskBtn.addEventListener("click", addTask);
+    if (addTaskBtn) addTaskBtn.addEventListener("click", addTask);
 
     const handleAddKeydown = (e) => {
         if (e.key === "Enter") {
@@ -601,21 +615,22 @@ document.addEventListener("DOMContentLoaded", () => {
             addTask();
         }
     };
-    taskInput.addEventListener("keydown", handleAddKeydown);
-    if (taskDescInput) {
-        taskDescInput.addEventListener("keydown", handleAddKeydown);
+    if (taskInput) taskInput.addEventListener("keydown", handleAddKeydown);
+    if (taskDescInput) taskDescInput.addEventListener("keydown", handleAddKeydown);
+
+    if (searchToggleBtn) {
+        searchToggleBtn.addEventListener("click", () => {
+            if (!searchBarWrap || !searchInput) return;
+            searchBarWrap.classList.toggle("hidden");
+            if (!searchBarWrap.classList.contains("hidden")) {
+                searchInput.focus();
+            } else {
+                searchInput.value = "";
+                renderCurrentTasks();
+            }
+        });
     }
 
-    searchToggleBtn.addEventListener("click", () => {
-        searchBarWrap.classList.toggle("hidden");
-        if (!searchBarWrap.classList.contains("hidden")) {
-            searchInput.focus();
-        } else {
-            searchInput.value = "";
-            renderCurrentTasks();
-        }
-    });
-
-    searchInput.addEventListener("input", renderCurrentTasks);
-    saveListBtn.addEventListener("click", saveCurrentList);
+    if (searchInput) searchInput.addEventListener("input", renderCurrentTasks);
+    if (saveListBtn) saveListBtn.addEventListener("click", saveCurrentList);
 });
