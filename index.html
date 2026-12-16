@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.2.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video class="bg-video" autoplay loop muted playsinline>
+        <source src="./images/Background ToDoList.mp4" type="video/mp4">
+    </video>
+    <div class="bg-vignette" aria-hidden="true"></div>
+
+    <!-- Layer Semprotan Bintang Putih di Belakang Window -->
+    <div id="star-confetti-layer" class="star-confetti-layer" aria-hidden="true"></div>
+
+    <!-- Halaman 1: Default Page (Make & View) -->
+    <section id="start-page" class="page active">
+        <div class="hero-box">
+            <h1 class="hero-title">To Do<br>List</h1>
+            <div class="menu-buttons">
+                <button type="button" id="make-btn" class="retro-btn menu-btn">Make</button>
+                <button type="button" id="view-btn" class="retro-btn menu-btn">View</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 2: Retro Window (Mode Make & Mode View) -->
+    <main id="app-page" class="page">
+        <div class="window-frame">
+            <div class="title-bar">
+                <span id="window-title" class="window-title">To Do List</span>
+                <div class="window-controls">
+                    <button type="button" id="close-btn" class="win-btn" aria-label="Kembali ke menu">×</button>
+                </div>
+            </div>
+
+            <div class="window-body">
+                <!-- Mode MAKE -->
+                <div id="make-view" class="mode-panel">
+                    <div class="list-name-wrap">
+                        <label for="list-name-input" class="list-name-label">Nama List:</label>
+                        <input
+                            type="text"
+                            id="list-name-input"
+                            placeholder="Contoh: Jadwal Kuliah..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <!-- Loading / Progress Bar Retro -->
+                    <div class="progress-wrap">
+                        <div class="progress-meta">
+                            <span class="progress-label">Progress</span>
+                            <span id="progress-text" class="progress-text">0/0 (0%)</span>
+                        </div>
+                        <div class="retro-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div id="retro-progress-fill" class="retro-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                        <input
+                            type="text"
+                            id="task-input"
+                            placeholder="Tulis task baru..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="add-task-btn" class="icon-btn" title="Tambah task" aria-label="Tambah task">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button type="button" id="search-toggle-btn" class="icon-btn" title="Cari task" aria-label="Cari task">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+
+                    <!-- Input Deskripsi Task (Opsional) -->
+                    <div class="task-desc-wrap">
+                        <input
+                            type="text"
+                            id="task-desc-input"
+                            placeholder="Deskripsi task (opsional)..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div id="search-bar-wrap" class="search-bar-wrap hidden">
+                        <input
+                            type="text"
+                            id="task-search-input"
+                            placeholder="Cari task di list ini..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <ul id="task-list" class="task-list"></ul>
+
+                    <div class="footer-actions">
+                        <button type="button" id="save-list-btn" class="retro-btn save-btn">Save list</button>
+                        <span id="make-status" class="status-msg" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <!-- Mode VIEW -->
+                <div id="view-panel" class="mode-panel hidden">
+                    <div id="saved-lists-container" class="saved-lists-container"></div>
+
+                    <div class="footer-actions">
+                        <button type="button" id="back-to-menu-btn" class="retro-btn save-btn">Back</button>
+                        <span id="view-status" class="status-msg" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
